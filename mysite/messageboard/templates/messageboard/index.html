@@ -1,0 +1,29 @@
+<h1>Messageboard</h1>
+{% if user %}
+<a href="/messageboard/logout/">Logout</a>
+<form method="post">
+    {% csrf_token %}
+    <label for="message">Message:</label><br>
+    <input type="text" id="message" name="message" size="40"><br>
+  <button type="submit">Send</button>
+</form>
+{% else %}
+<a href="/messageboard/login/">Login</a> to write a message
+{% endif %}
+{% if messages %}
+    <ul>
+    {% for msg in messages %}
+        <li>
+            {{ msg.user }}: {{ msg.message }}
+            {% if msg.user.id == user %}
+            <form method="post" action="/messageboard/delete/{{ msg.id }}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No messages.</p>
+{% endif %}

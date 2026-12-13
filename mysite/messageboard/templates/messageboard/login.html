@@ -1,0 +1,15 @@
+<h2>Login</h2>
+{% if error %}
+  {{ error }}
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username">
+    <p></p>
+    <label for="password">Password:</label>
+    <input type="text" id="password" name="password">
+    <p></p>
+  <button type="submit">Login</button>
+  <a href="/messageboard/register/">Create user</a>
+</form>
